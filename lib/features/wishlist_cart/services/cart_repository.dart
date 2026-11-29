@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../models/cart_line.dart';
+import '../models/product_info.dart';
 import 'product_reader.dart';
 import 'wishlist_cart_errors.dart';
 
@@ -15,9 +16,9 @@ class CartRepository {
     FirebaseFirestore? firestore,
     FirebaseAuth? auth,
     ProductReader? products,
-  })  : _db = firestore ?? FirebaseFirestore.instance,
-        _auth = auth ?? FirebaseAuth.instance,
-        _products = products ?? ProductReader(firestore: firestore);
+  }) : _db = firestore ?? FirebaseFirestore.instance,
+       _auth = auth ?? FirebaseAuth.instance,
+       _products = products ?? ProductReader(firestore: firestore);
 
   final FirebaseFirestore _db;
   final FirebaseAuth _auth;
@@ -39,8 +40,9 @@ class CartRepository {
         final entry = _entryFromData(doc.id, doc.data());
         if (entry != null) entries.add(entry);
       }
-      final products =
-          await _products.fetchByIds(entries.map((e) => e.productId));
+      final products = await _products.fetchByIds(
+        entries.map((e) => e.productId),
+      );
       return CartSnapshot(
         lines: [
           for (final e in entries)
@@ -66,8 +68,8 @@ class CartRepository {
   /// Adds one variant to the cart (used by Product Details).
   ///
   /// If the same product + size + color is already in the cart, its quantity
-  /// goes up instead of creating a second line. Pass 'One Size' / a color
-  /// name for products without options: size and color are always required.
+  /// goes up instead of creating a second line. The selected size and color
+  /// must still be offered by the product.
   Future<void> addToCart({
     required String productId,
     required String size,
@@ -85,29 +87,24 @@ class CartRepository {
 
     final collection = _cart(); // also checks the user is signed in
 
-    final product = await _products.fetchOne(productId);
-    if (product == null || !product.isActive) {
-      throw const ProductUnavailableException(
-        'This product is no longer available.',
-      );
-    }
-    if (product.stock <= 0) {
-      throw const ProductUnavailableException('This product is out of stock.');
-    }
-
     final ref = collection.doc(
       cartItemIdFor(productId: productId, size: cleanSize, color: cleanColor),
     );
 
     // A transaction re-reads the document and retries if another write
     // happened in between, so fast double taps never lose an increment.
-    await _db.runTransaction<void>((tx) async {
+    await _runCartTransaction((tx) async {
       final snap = await tx.get(ref);
       final current = snap.exists ? _readQuantity(snap.data()) : 0;
       final next = current + quantity;
-      if (next > product.stock) {
-        throw ProductUnavailableException('Only ${product.stock} left in stock.');
-      }
+      final problem = await _checkVariant(
+        tx,
+        productId,
+        cleanSize,
+        cleanColor,
+        next,
+      );
+      if (problem != null) return problem;
       tx.set(ref, {
         'productId': productId,
         'size': cleanSize,
@@ -115,44 +112,97 @@ class CartRepository {
         'quantity': next,
         'updatedAt': FieldValue.serverTimestamp(),
       });
+      return null;
     });
   }
 
-  Future<void> increment(String cartItemId, {int? maxQuantity}) =>
-      _changeQuantity(cartItemId, 1, maxQuantity: maxQuantity);
+  Future<void> increment(String cartItemId) => _changeQuantity(cartItemId, 1);
 
   /// Going below 1 deletes the document (rules reject quantity = 0).
-  Future<void> decrement(String cartItemId) =>
-      _changeQuantity(cartItemId, -1);
+  Future<void> decrement(String cartItemId) => _changeQuantity(cartItemId, -1);
 
   Future<void> removeItem(String cartItemId) {
     if (cartItemId.isEmpty) throw ArgumentError('Invalid cart item.');
     return _cart().doc(cartItemId).delete();
   }
 
-  Future<void> _changeQuantity(
-    String cartItemId,
-    int delta, {
-    int? maxQuantity,
-  }) {
+  Future<void> _changeQuantity(String cartItemId, int delta) async {
     if (cartItemId.isEmpty) throw ArgumentError('Invalid cart item.');
     final ref = _cart().doc(cartItemId);
-    return _db.runTransaction<void>((tx) async {
+    await _runCartTransaction((tx) async {
       final snap = await tx.get(ref);
-      if (!snap.exists) return; // already removed elsewhere
-      final next = _readQuantity(snap.data()) + delta;
+      final data = snap.data();
+      if (data == null) {
+        tx.delete(ref);
+        return null;
+      }
+      final next = _readQuantity(data) + delta;
       if (next <= 0) {
         tx.delete(ref);
-        return;
+        return null;
       }
-      if (delta > 0 && maxQuantity != null && next > maxQuantity) {
-        throw ProductUnavailableException('Only $maxQuantity left in stock.');
+      if (delta > 0) {
+        final entry = _entryFromData(snap.id, data);
+        if (entry == null) {
+          return 'Remove this invalid cart item and add it again.';
+        }
+        final problem = await _checkVariant(
+          tx,
+          entry.productId,
+          entry.size,
+          entry.color,
+          next,
+        );
+        if (problem != null) return problem;
       }
       tx.update(ref, {
         'quantity': next,
         'updatedAt': FieldValue.serverTimestamp(),
       });
+      return null;
     });
+  }
+
+  Future<void> _runCartTransaction(
+    Future<String?> Function(Transaction) change,
+  ) async {
+    String? issue;
+    try {
+      await _db.runTransaction<void>((tx) async {
+        issue = null;
+        final problem = await change(tx);
+        if (problem != null) {
+          issue = problem;
+          throw ProductUnavailableException(problem);
+        }
+      });
+    } catch (_) {
+      final message = issue;
+      if (message != null) throw ProductUnavailableException(message);
+      rethrow;
+    }
+  }
+
+  Future<String?> _checkVariant(
+    Transaction tx,
+    String productId,
+    String size,
+    String color,
+    int quantity,
+  ) async {
+    if (productId.isEmpty || productId.contains('/')) {
+      return 'This product is no longer available.';
+    }
+    final data = (await tx.get(_db.collection('products').doc(productId)))
+        .data();
+    if (data == null) return 'This product is no longer available.';
+    final product = ProductInfo.fromMap(productId, data);
+    if (!product.isPurchasable) return 'This product is no longer available.';
+    if (!product.offersVariant(size, color)) {
+      return 'This size or color is no longer available.';
+    }
+    if (quantity > product.stock) return 'Only ${product.stock} left in stock.';
+    return null;
   }
 
   // -------------------------------------------------------------- helpers

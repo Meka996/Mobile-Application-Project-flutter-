@@ -10,19 +10,25 @@ class ProductImage extends StatelessWidget {
     this.width,
     this.height,
     this.radius = AppLayout.radius,
+    this.fit = BoxFit.cover,
     this.semanticLabel,
   });
+
+  static final _assetPath = RegExp(
+    r'^assets/images/products/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$',
+  );
 
   final String? url;
   final double? width;
   final double? height;
   final double radius;
+  final BoxFit fit;
   final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
-    final imageUrl = url;
     final scheme = Theme.of(context).colorScheme;
+    final image = _provider(url);
 
     final placeholder = Container(
       width: width,
@@ -37,19 +43,34 @@ class ProductImage extends StatelessWidget {
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
-      child: imageUrl == null || imageUrl.isEmpty
+      child: image == null
           ? placeholder
-          : Image.network(
-              imageUrl,
+          : Image(
+              image: image,
               width: width,
               height: height,
-              fit: BoxFit.cover,
+              fit: fit,
               semanticLabel: semanticLabel,
               excludeFromSemantics: semanticLabel == null,
-              loadingBuilder: (context, child, progress) =>
-                  progress == null ? child : placeholder,
+              frameBuilder: (context, child, frame, loadedSynchronously) =>
+                  loadedSynchronously || frame != null ? child : placeholder,
               errorBuilder: (context, error, stack) => placeholder,
             ),
     );
+  }
+
+  ImageProvider? _provider(String? source) {
+    if (source == null) return null;
+    if (_assetPath.hasMatch(source)) {
+      return AssetImage(source);
+    }
+    final uri = Uri.tryParse(source);
+    if (uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.isNotEmpty &&
+        uri.userInfo.isEmpty) {
+      return NetworkImage(source);
+    }
+    return null;
   }
 }

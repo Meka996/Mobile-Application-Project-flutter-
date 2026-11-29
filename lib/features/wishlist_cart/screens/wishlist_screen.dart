@@ -125,13 +125,20 @@ class _WishlistContentState extends State<_WishlistContent> {
                     (contentWidth ~/ (scaler.scale(140) + AppLayout.medium))
                         .clamp(1, 4);
 
+                final cardWidth =
+                    (contentWidth - (columns - 1) * AppLayout.medium) / columns;
+                final photoHeight =
+                    (cardWidth / AppLayout.productPhotoAspectRatio).clamp(
+                      150.0,
+                      325.0,
+                    );
                 return GridView.builder(
                   padding: const EdgeInsets.all(AppLayout.large),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: columns,
                     mainAxisSpacing: AppLayout.medium,
                     crossAxisSpacing: AppLayout.medium,
-                    mainAxisExtent: 150 + scaler.scale(92),
+                    mainAxisExtent: photoHeight + scaler.scale(92),
                   ),
                   itemCount: items.length,
                   itemBuilder: (context, index) {

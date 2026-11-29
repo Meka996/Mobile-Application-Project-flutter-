@@ -30,6 +30,13 @@ void main() {
     expect(cart.canPlaceOrder, isTrue);
   });
 
+  test('keeps unavailable variants in the cart when reviewing an order', () {
+    final cart = _review({'valid': _line(), 'stale': _line(size: 'XL')});
+
+    expect(cart.lines.keys, ['valid']);
+    expect(cart.issues.single, contains('unavailable size or color'));
+  });
+
   test('blocks overstock across variants and more than 20 lines', () {
     final stockExceeded = _review({
       'small': _line(quantity: 6, size: 'S'),
@@ -71,7 +78,14 @@ CartSnapshot _review(
   int stock = 10,
 }) {
   return CartSnapshot.fromDocuments('student', cart, {
-    'top': {'name': 'Top', 'price': price, 'isActive': true, 'stock': stock},
+    'top': {
+      'name': 'Top',
+      'price': price,
+      'isActive': true,
+      'stock': stock,
+      'sizes': ['S', 'M'],
+      'colors': ['Pink'],
+    },
     'inactive': {
       'name': 'Jacket',
       'price': 25,

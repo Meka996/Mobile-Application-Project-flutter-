@@ -11,8 +11,8 @@ import '../models/product.dart';
 // Cart receives the product and the selected variant.
 typedef ProductCartCallback = FutureOr<void> Function(
   Product product,
-  String? selectedSize,
-  String? selectedColor,
+  String selectedSize,
+  String selectedColor,
 );
 
 // Wishlist receives the product.
@@ -45,14 +45,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   String? _selectedColor;
   bool _addingToCart = false;
 
-  bool get _hasRequiredOptions {
-    final sizeSelected = widget.product.sizes.isEmpty || _selectedSize != null;
-
-    final colorSelected =
-        widget.product.colors.isEmpty || _selectedColor != null;
-
-    return sizeSelected && colorSelected;
-  }
+  bool get _hasRequiredOptions =>
+      _selectedSize != null && _selectedColor != null;
 
   Future<void> _addToCart() async {
     final callback = widget.onAddToCart;
@@ -66,7 +60,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
     setState(() => _addingToCart = true);
     try {
-      await callback(widget.product, _selectedSize, _selectedColor);
+      await callback(widget.product, _selectedSize!, _selectedColor!);
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Added to your cart.')));
@@ -112,16 +106,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             children: [
               SizedBox(
                 height: 350,
-                child: product.imageUrls.isEmpty
-                    ? const ProductImage(url: null, radius: 0)
-                    : PageView.builder(
-                        itemCount: product.imageUrls.length,
-                        itemBuilder: (_, index) => ProductImage(
-                          url: product.imageUrls[index],
-                          semanticLabel: product.name,
-                          radius: 0,
+                child: ColoredBox(
+                  color: theme.colorScheme.surfaceContainerLow,
+                  child: product.imageUrls.isEmpty
+                      ? const ProductImage(url: null, radius: 0)
+                      : PageView.builder(
+                          itemCount: product.imageUrls.length,
+                          itemBuilder: (_, index) => ProductImage(
+                            url: product.imageUrls[index],
+                            semanticLabel: product.name,
+                            radius: 0,
+                            fit: BoxFit.contain,
+                          ),
                         ),
-                      ),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.all(AppLayout.page),

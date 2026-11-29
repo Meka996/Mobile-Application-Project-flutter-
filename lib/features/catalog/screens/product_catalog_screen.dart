@@ -122,13 +122,20 @@ class _ProductCatalogScreenState extends State<ProductCatalogScreen> {
                                     textScaler.scale(140) * 2 + AppLayout.medium
                               ? 2
                               : 1;
+                          final cardWidth =
+                              (width - (columns - 1) * AppLayout.medium) /
+                              columns;
+                          final photoHeight =
+                              (cardWidth / AppLayout.productPhotoAspectRatio)
+                                  .clamp(150.0, 325.0);
                           return SliverGrid.builder(
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: columns,
                                   crossAxisSpacing: AppLayout.medium,
                                   mainAxisSpacing: AppLayout.medium,
-                                  mainAxisExtent: 150 + textScaler.scale(108),
+                                  mainAxisExtent:
+                                      photoHeight + textScaler.scale(108),
                                 ),
                             itemCount: products.length,
                             itemBuilder: (context, index) => ProductCard(

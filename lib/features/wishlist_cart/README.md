@@ -51,7 +51,7 @@ For Safy (Product Details):
 ```dart
 FavoriteButton(productId: product.id)                       // live heart
 await CartRepository().addToCart(productId: id, size: 'M', color: 'Pink');
-// products without options: pass 'One Size' for size/color (fields are required).
+// Use the product's listed size and color. One-size products list 'One Size'.
 // addToCart throws; show friendlyError(e) in a SnackBar.
 ```
 The Checkout button is hidden when `onCheckout` is null (no dead buttons).

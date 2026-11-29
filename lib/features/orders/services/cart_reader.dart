@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../wishlist_cart/models/product_info.dart';
 import '../models/order_item.dart';
 
 /// Reads the signed-in user's cart and resolves prices from Firestore products.
@@ -115,6 +116,16 @@ class CartSnapshot {
           !(price * 100).isFinite ||
           price < 0.01) {
         issues.add('$label is unavailable and will stay in your cart.');
+        continue;
+      }
+
+      if (!ProductInfo.fromMap(
+        productId,
+        product!,
+      ).offersVariant(size, color)) {
+        issues.add(
+          '$label has an unavailable size or color and will stay in your cart.',
+        );
         continue;
       }
 

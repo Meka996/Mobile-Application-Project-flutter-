@@ -1,0 +1,640 @@
+[
+  {
+    "id": "demo_dress_001",
+    "name": "Rose Midi Dress",
+    "description": "Elegant rose midi dress for everyday occasions.",
+    "price": 64.5,
+    "category": "Dresses",
+    "imageUrls": [
+      "assets/images/products/demo_dress_001.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M"
+    ],
+    "colors": [
+      "Rose"
+    ],
+    "stock": 11,
+    "isActive": true
+  },
+  {
+    "id": "cream-wrap-dress",
+    "name": "Cream Wrap Dress",
+    "description": "A woven wrap midi with a tie waist and elbow-length sleeves for an adjustable fit.",
+    "price": 72,
+    "category": "Dresses",
+    "imageUrls": [
+      "assets/images/products/cream-wrap-dress.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Cream"
+    ],
+    "stock": 26,
+    "isActive": true
+  },
+  {
+    "id": "sage-linen-shirt-dress",
+    "name": "Sage Linen Shirt Dress",
+    "description": "A belted linen-blend shirt dress with a button front and a relaxed knee-length cut.",
+    "price": 79,
+    "category": "Dresses",
+    "imageUrls": [
+      "assets/images/products/sage-linen-shirt-dress.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Sage"
+    ],
+    "stock": 21,
+    "isActive": true
+  },
+  {
+    "id": "black-satin-slip-dress",
+    "name": "Black Satin Slip Dress",
+    "description": "A bias-cut satin midi with slim straps and a soft drape for evenings and layered looks.",
+    "price": 68,
+    "category": "Dresses",
+    "imageUrls": [
+      "assets/images/products/black-satin-slip-dress.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "stock": 18,
+    "isActive": true
+  },
+  {
+    "id": "mauve-pleated-dress",
+    "name": "Mauve Pleated Dress",
+    "description": "A sleeveless midi with a softly pleated skirt and a high crew neckline.",
+    "price": 86,
+    "category": "Dresses",
+    "imageUrls": [
+      "assets/images/products/mauve-pleated-dress.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Mauve"
+    ],
+    "stock": 16,
+    "isActive": true
+  },
+  {
+    "id": "sand-tailored-blazer",
+    "name": "Sand Tailored Blazer",
+    "description": "A single-breasted blazer with a notched collar, lightly structured shoulders and welt pockets.",
+    "price": 98,
+    "category": "Jackets",
+    "imageUrls": [
+      "assets/images/products/sand-tailored-blazer.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Sand"
+    ],
+    "stock": 22,
+    "isActive": true
+  },
+  {
+    "id": "blush-quilted-jacket",
+    "name": "Blush Quilted Jacket",
+    "description": "A lightly padded jacket with diamond stitching and a snap front for transitional weather.",
+    "price": 89,
+    "category": "Jackets",
+    "imageUrls": [
+      "assets/images/products/blush-quilted-jacket.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Blush"
+    ],
+    "stock": 19,
+    "isActive": true
+  },
+  {
+    "id": "indigo-denim-jacket",
+    "name": "Indigo Denim Jacket",
+    "description": "A straight-cut denim layer with chest pockets and contrast stitching.",
+    "price": 74,
+    "category": "Jackets",
+    "imageUrls": [
+      "assets/images/products/indigo-denim-jacket.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Indigo"
+    ],
+    "stock": 34,
+    "isActive": true
+  },
+  {
+    "id": "ivory-boucle-jacket",
+    "name": "Ivory Bouclé Jacket",
+    "description": "A collarless bouclé jacket with a neat cropped hem and tonal buttons.",
+    "price": 108,
+    "category": "Jackets",
+    "imageUrls": [
+      "assets/images/products/ivory-boucle-jacket.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory"
+    ],
+    "stock": 14,
+    "isActive": true
+  },
+  {
+    "id": "olive-utility-jacket",
+    "name": "Olive Utility Jacket",
+    "description": "A casual twill jacket with front flap pockets and an internal adjustable waist.",
+    "price": 82,
+    "category": "Jackets",
+    "imageUrls": [
+      "assets/images/products/olive-utility-jacket.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Olive"
+    ],
+    "stock": 24,
+    "isActive": true
+  },
+  {
+    "id": "blush-ballet-flats",
+    "name": "Blush Ballet Flats",
+    "description": "Soft square-toe flats with a slim bow and cushioned footbed. Sizes are EU.",
+    "price": 58,
+    "category": "Shoes",
+    "imageUrls": [
+      "assets/images/products/blush-ballet-flats.jpg"
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "colors": [
+      "Blush"
+    ],
+    "stock": 32,
+    "isActive": true
+  },
+  {
+    "id": "cream-court-sneakers",
+    "name": "Cream Court Sneakers",
+    "description": "Low-top sneakers with tonal laces and a sturdy rubber cupsole. Sizes are EU.",
+    "price": 79,
+    "category": "Shoes",
+    "imageUrls": [
+      "assets/images/products/cream-court-sneakers.jpg"
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "colors": [
+      "Cream"
+    ],
+    "stock": 44,
+    "isActive": true
+  },
+  {
+    "id": "tan-block-heel-sandals",
+    "name": "Tan Block Heel Sandals",
+    "description": "Ankle-strap sandals with a low, stable block heel and a clean square toe. Sizes are EU.",
+    "price": 72,
+    "category": "Shoes",
+    "imageUrls": [
+      "assets/images/products/tan-block-heel-sandals.jpg"
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "colors": [
+      "Tan"
+    ],
+    "stock": 23,
+    "isActive": true
+  },
+  {
+    "id": "black-penny-loafers",
+    "name": "Black Penny Loafers",
+    "description": "Smooth penny loafers with a stitched apron and softly rounded toe. Sizes are EU.",
+    "price": 88,
+    "category": "Shoes",
+    "imageUrls": [
+      "assets/images/products/black-penny-loafers.jpg"
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "stock": 27,
+    "isActive": true
+  },
+  {
+    "id": "taupe-ankle-boots",
+    "name": "Taupe Ankle Boots",
+    "description": "Suede-look ankle boots with a simple side zip and stacked heel. Sizes are EU.",
+    "price": 112,
+    "category": "Shoes",
+    "imageUrls": [
+      "assets/images/products/taupe-ankle-boots.jpg"
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "colors": [
+      "Taupe"
+    ],
+    "stock": 17,
+    "isActive": true
+  },
+  {
+    "id": "rose-shoulder-bag",
+    "name": "Rose Shoulder Bag",
+    "description": "A compact crescent bag with an adjustable shoulder strap and a secure zip closure.",
+    "price": 66,
+    "category": "Bags",
+    "imageUrls": [
+      "assets/images/products/rose-shoulder-bag.jpg"
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Rose"
+    ],
+    "stock": 25,
+    "isActive": true
+  },
+  {
+    "id": "cream-structured-tote",
+    "name": "Cream Structured Tote",
+    "description": "A boxy day tote with twin handles and room for a notebook and everyday essentials.",
+    "price": 92,
+    "category": "Bags",
+    "imageUrls": [
+      "assets/images/products/cream-structured-tote.jpg"
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Cream"
+    ],
+    "stock": 20,
+    "isActive": true
+  },
+  {
+    "id": "cocoa-crossbody-bag",
+    "name": "Cocoa Crossbody Bag",
+    "description": "A compact flap bag with an adjustable crossbody strap and a slip pocket.",
+    "price": 62,
+    "category": "Bags",
+    "imageUrls": [
+      "assets/images/products/cocoa-crossbody-bag.jpg"
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Cocoa"
+    ],
+    "stock": 31,
+    "isActive": true
+  },
+  {
+    "id": "sand-woven-bucket-bag",
+    "name": "Sand Woven Bucket Bag",
+    "description": "A textured woven bucket bag with a drawstring liner and a curved handle.",
+    "price": 70,
+    "category": "Bags",
+    "imageUrls": [
+      "assets/images/products/sand-woven-bucket-bag.jpg"
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Sand"
+    ],
+    "stock": 18,
+    "isActive": true
+  },
+  {
+    "id": "black-evening-clutch",
+    "name": "Black Evening Clutch",
+    "description": "A slim satin clutch with a clean envelope flap and removable chain.",
+    "price": 54,
+    "category": "Bags",
+    "imageUrls": [
+      "assets/images/products/black-evening-clutch.jpg"
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "stock": 16,
+    "isActive": true
+  },
+  {
+    "id": "ivory-ribbed-top",
+    "name": "Ivory Ribbed Top",
+    "description": "A fitted rib-knit top with a square neckline and short sleeves.",
+    "price": 35,
+    "category": "Tops",
+    "imageUrls": [
+      "assets/images/products/ivory-ribbed-top.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory"
+    ],
+    "stock": 40,
+    "isActive": true
+  },
+  {
+    "id": "rose-satin-blouse",
+    "name": "Rose Satin Blouse",
+    "description": "A fluid button-front blouse with a pointed collar and soft cuffs.",
+    "price": 52,
+    "category": "Tops",
+    "imageUrls": [
+      "assets/images/products/rose-satin-blouse.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Rose"
+    ],
+    "stock": 28,
+    "isActive": true
+  },
+  {
+    "id": "sage-linen-shirt",
+    "name": "Sage Linen Shirt",
+    "description": "A relaxed linen-blend shirt with a dropped shoulder and turned-up sleeves.",
+    "price": 55,
+    "category": "Tops",
+    "imageUrls": [
+      "assets/images/products/sage-linen-shirt.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Sage"
+    ],
+    "stock": 29,
+    "isActive": true
+  },
+  {
+    "id": "oat-knit-cardigan",
+    "name": "Oat Knit Cardigan",
+    "description": "A lightly textured button-front cardigan with ribbed cuffs and hem.",
+    "price": 61,
+    "category": "Tops",
+    "imageUrls": [
+      "assets/images/products/oat-knit-cardigan.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Oat"
+    ],
+    "stock": 22,
+    "isActive": true
+  },
+  {
+    "id": "black-wrap-top",
+    "name": "Black Wrap Top",
+    "description": "A long-sleeved jersey top with a crossover neckline and adjustable side tie.",
+    "price": 44,
+    "category": "Tops",
+    "imageUrls": [
+      "assets/images/products/black-wrap-top.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "stock": 26,
+    "isActive": true
+  },
+  {
+    "id": "cream-wide-leg-trousers",
+    "name": "Cream Wide-Leg Trousers",
+    "description": "High-waisted trousers with front pleats, belt loops and a straight, wide drape.",
+    "price": 69,
+    "category": "Pants",
+    "imageUrls": [
+      "assets/images/products/cream-wide-leg-trousers.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Cream"
+    ],
+    "stock": 30,
+    "isActive": true
+  },
+  {
+    "id": "charcoal-tailored-pants",
+    "name": "Charcoal Tailored Pants",
+    "description": "Tapered ankle trousers with a pressed crease and clean waistband.",
+    "price": 73,
+    "category": "Pants",
+    "imageUrls": [
+      "assets/images/products/charcoal-tailored-pants.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Charcoal"
+    ],
+    "stock": 24,
+    "isActive": true
+  },
+  {
+    "id": "indigo-straight-jeans",
+    "name": "Indigo Straight Jeans",
+    "description": "Mid-rise straight jeans in a dark rinse with five-pocket styling. Sizes are waist inches.",
+    "price": 65,
+    "category": "Pants",
+    "imageUrls": [
+      "assets/images/products/indigo-straight-jeans.jpg"
+    ],
+    "sizes": [
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32"
+    ],
+    "colors": [
+      "Indigo"
+    ],
+    "stock": 39,
+    "isActive": true
+  },
+  {
+    "id": "olive-cargo-pants",
+    "name": "Olive Cargo Pants",
+    "description": "Relaxed cotton twill pants with roomy side pockets and adjustable ankle tabs.",
+    "price": 64,
+    "category": "Pants",
+    "imageUrls": [
+      "assets/images/products/olive-cargo-pants.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Olive"
+    ],
+    "stock": 22,
+    "isActive": true
+  },
+  {
+    "id": "sand-linen-pants",
+    "name": "Sand Linen Pants",
+    "description": "Easy linen-blend pants with a drawstring waist and breezy straight legs.",
+    "price": 62,
+    "category": "Pants",
+    "imageUrls": [
+      "assets/images/products/sand-linen-pants.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Sand"
+    ],
+    "stock": 33,
+    "isActive": true
+  }
+]

@@ -143,12 +143,8 @@ class _CartContentState extends State<_CartContent> {
                         onTap: open == null || line.product == null
                             ? null
                             : () => open(line.entry.productId),
-                        onIncrement: () => _run(
-                          () => widget.repository.increment(
-                            id,
-                            maxQuantity: line.product?.stock,
-                          ),
-                        ),
+                        onIncrement: () =>
+                            _run(() => widget.repository.increment(id)),
                         onDecrement: () =>
                             _run(() => widget.repository.decrement(id)),
                         onRemove: () =>

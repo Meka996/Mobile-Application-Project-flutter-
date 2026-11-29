@@ -55,11 +55,8 @@ class _MainNavigationState extends State<MainNavigation> {
       onCartPressed: _openCart,
       wishlistAction: FavoriteButton(productId: product.id),
       cartErrorMessage: friendlyError,
-      onAddToCart: (product, size, color) => _cart.addToCart(
-        productId: product.id,
-        size: size ?? 'One Size',
-        color: color ?? 'No Color',
-      ),
+      onAddToCart: (product, size, color) =>
+          _cart.addToCart(productId: product.id, size: size, color: color),
     );
   }
 

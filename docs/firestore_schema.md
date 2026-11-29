@@ -77,7 +77,9 @@ Initial order status: placed
 
 - Use the exact field names shown above.
 - Use Firebase Authentication UID for user documents.
-- Store product images as URLs.
+- Store product image references in `imageUrls` as HTTPS URLs or paths to bundled images.
+- Use nonempty `sizes` and `colors` lists. For bags, set `sizes` to `["One Size"]`.
+- Use USD prices in the catalog.
 - Store dates as Firestore Timestamps.
 - Never store passwords or private credentials.
 - Validate quantity, price, and order data.

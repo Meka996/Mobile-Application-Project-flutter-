@@ -1,0 +1,21 @@
+{
+  "id": "demo_dress_001",
+  "updateTime": "2026-11-28T02:51:27.509921Z",
+  "before": {
+    "name": "Rose Midi Dress",
+    "description": "Elegant rose midi dress for everyday occasions.",
+    "price": 64.5,
+    "category": "Dresses",
+    "imagePaths": [
+      "assets/images/products/dresses/rose-midi-dress.png"
+    ],
+    "size": [
+      "S,M"
+    ],
+    "colors": [
+      "Rose"
+    ],
+    "stock": 11,
+    "isActive": true
+  }
+}

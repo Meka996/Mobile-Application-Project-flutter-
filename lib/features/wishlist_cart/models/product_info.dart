@@ -11,6 +11,8 @@ class ProductInfo {
     required this.imageUrl,
     required this.isActive,
     required this.stock,
+    required this.sizes,
+    required this.colors,
   });
 
   final String id;
@@ -19,6 +21,8 @@ class ProductInfo {
   final String? imageUrl;
   final bool isActive;
   final int stock;
+  final List<String> sizes;
+  final List<String> colors;
 
   factory ProductInfo.fromMap(String id, Map<String, dynamic> data) {
     final images = data['imageUrls'];
@@ -36,12 +40,21 @@ class ProductInfo {
       price: rawPrice is num ? rawPrice.toDouble() : 0,
       imageUrl: firstImage,
       isActive: data['isActive'] == true,
-      stock: rawStock is num ? rawStock.toInt() : 0,
+      stock: rawStock is int ? rawStock : 0,
+      sizes: _options(data['sizes']),
+      colors: _options(data['colors']),
     );
   }
 
   /// A product can be bought only if it is active, in stock and has a price.
-  bool get isPurchasable => isActive && stock > 0 && price > 0;
+  bool get isPurchasable =>
+      isActive && stock > 0 && (price * 100).isFinite && price >= 0.01;
+
+  bool offersVariant(String size, String color) =>
+      sizes.contains(size) && colors.contains(color);
+
+  static List<String> _options(Object? value) =>
+      value is List ? value.whereType<String>().toList() : const [];
 }
 
 /// One saved favorite. [product] is null when the product document no

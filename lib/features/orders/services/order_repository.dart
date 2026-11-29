@@ -46,38 +46,45 @@ class OrderRepository {
     final cartRefs = reviewedCart.lines.keys.map(cartCol.doc).toList();
     final productIds = reviewedCart.items.map((item) => item.productId).toSet();
 
-    final placed = await _firestore.runTransaction<bool>((transaction) async {
-      final cart = <String, Map<String, dynamic>>{};
-      for (final ref in cartRefs) {
-        final data = (await transaction.get(ref)).data();
-        if (data != null) cart[ref.id] = data;
-      }
+    var cartChanged = false;
+    try {
+      await _firestore.runTransaction<void>((transaction) async {
+        cartChanged = false;
+        final cart = <String, Map<String, dynamic>>{};
+        for (final ref in cartRefs) {
+          final data = (await transaction.get(ref)).data();
+          if (data != null) cart[ref.id] = data;
+        }
 
-      final products = <String, Map<String, dynamic>>{};
-      for (final id in productIds) {
-        final ref = _firestore.collection('products').doc(id);
-        final data = (await transaction.get(ref)).data();
-        if (data != null) products[id] = data;
-      }
+        final products = <String, Map<String, dynamic>>{};
+        for (final id in productIds) {
+          final ref = _firestore.collection('products').doc(id);
+          final data = (await transaction.get(ref)).data();
+          if (data != null) products[id] = data;
+        }
 
-      final latest = CartSnapshot.fromDocuments(uid, cart, products);
-      if (!latest.canPlaceOrder || !reviewedCart.matchesReviewedLines(latest)) {
-        return false;
-      }
+        final latest = CartSnapshot.fromDocuments(uid, cart, products);
+        if (!latest.canPlaceOrder ||
+            !reviewedCart.matchesReviewedLines(latest)) {
+          cartChanged = true;
+          throw const CartChangedException();
+        }
 
-      transaction.set(orderRef, {
-        'items': latest.items.map((item) => item.toMap()).toList(),
-        'total': latest.totalCents / 100,
-        'status': 'placed',
-        'createdAt': FieldValue.serverTimestamp(),
+        transaction.set(orderRef, {
+          'items': latest.items.map((item) => item.toMap()).toList(),
+          'total': latest.totalCents / 100,
+          'status': 'placed',
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+        for (final ref in cartRefs) {
+          transaction.delete(ref);
+        }
       });
-      for (final ref in cartRefs) {
-        transaction.delete(ref);
-      }
-      return true;
-    });
-    // Keep the UI exception on the Dart side of the Firestore web bridge.
-    if (!placed) throw const CartChangedException();
+    } catch (_) {
+      // Abort before any commit and preserve the UI exception across SDKs.
+      if (cartChanged) throw const CartChangedException();
+      rethrow;
+    }
     return orderRef.id;
   }
 

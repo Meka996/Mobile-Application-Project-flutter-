@@ -1,4 +1,3 @@
-
 rules_version = '2';
 
 service cloud.firestore {
@@ -30,6 +29,25 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function validCartFields(data) {
+      return data.keys().hasOnly(['productId', 'size', 'color', 'quantity', 'updatedAt'])
+        && data.keys().hasAll(['productId', 'size', 'color', 'quantity', 'updatedAt'])
+        && data.productId is string && data.productId.matches('[^/]+')
+        && data.size is string && data.size.size() > 0
+        && data.color is string && data.color.size() > 0
+        && data.quantity is int && data.quantity > 0
+        && data.updatedAt == request.time;
+    }
+
+    function validCartProduct(data) {
+      let product = get(/databases/$(database)/documents/products/$(data.productId)).data;
+      return product.isActive == true
+        && product.price is number && product.price >= 0.01
+        && product.stock is int && product.stock >= data.quantity
+        && product.sizes is list && data.size in product.sizes
+        && product.colors is list && data.color in product.colors;
+    }
+
     match /products/{productId} {
       allow read: if true;
       allow write: if false;
@@ -38,10 +56,10 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if isOwner(userId);
 
-     allow create: if isOwner(userId)
-  && validUserData(request.resource.data)
-  && request.resource.data.email == request.auth.token.email
-  && request.resource.data.createdAt == request.time;
+      allow create: if isOwner(userId)
+        && validUserData(request.resource.data)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
 
       allow update: if isOwner(userId)
         && validUserData(request.resource.data)
@@ -66,33 +84,23 @@ service cloud.firestore {
             'addedAt'
           ])
           && request.resource.data.productId == productId
-          && request.resource.data.addedAt is timestamp;
+          && request.resource.data.addedAt == request.time;
       }
 
       match /cart/{itemId} {
         allow read, delete: if isOwner(userId);
 
-        allow create, update: if isOwner(userId)
-          && request.resource.data.keys().hasOnly([
-            'productId',
-            'size',
-            'color',
-            'quantity',
-            'updatedAt'
-          ])
-          && request.resource.data.keys().hasAll([
-            'productId',
-            'size',
-            'color',
-            'quantity',
-            'updatedAt'
-          ])
-          && request.resource.data.productId is string
-          && request.resource.data.size is string
-          && request.resource.data.color is string
-          && request.resource.data.quantity is int
-          && request.resource.data.quantity > 0
-          && request.resource.data.updatedAt is timestamp;
+        allow create: if isOwner(userId)
+          && validCartFields(request.resource.data)
+          && validCartProduct(request.resource.data);
+
+        // Existing lines keep their variant. Reducing a stale line remains allowed.
+        allow update: if isOwner(userId)
+          && request.resource.data.diff(resource.data)
+            .affectedKeys().hasOnly(['quantity', 'updatedAt'])
+          && validCartFields(request.resource.data)
+          && (request.resource.data.quantity < resource.data.quantity
+            || validCartProduct(request.resource.data));
       }
 
       match /orders/{orderId} {
@@ -117,7 +125,7 @@ service cloud.firestore {
           && request.resource.data.total is number
           && request.resource.data.total > 0
           && request.resource.data.status == 'placed'
-          && request.resource.data.createdAt is timestamp;
+          && request.resource.data.createdAt == request.time;
 
         allow update, delete: if false;
       }

@@ -54,7 +54,9 @@ class CartLine {
 
   bool get isPurchasable {
     final p = product;
-    return p != null && p.isPurchasable;
+    return p != null &&
+        p.isPurchasable &&
+        p.offersVariant(entry.size, entry.color);
   }
 
   int get unitPriceCents {
@@ -67,12 +69,12 @@ class CartLine {
 
   bool get exceedsStock {
     final p = product;
-    return p != null && p.isPurchasable && entry.quantity > p.stock;
+    return p != null && isPurchasable && entry.quantity > p.stock;
   }
 
   bool get canIncrease {
     final p = product;
-    return p != null && p.isPurchasable && entry.quantity < p.stock;
+    return p != null && isPurchasable && entry.quantity < p.stock;
   }
 
   /// Human readable warning, or null when the line is fine.
@@ -80,6 +82,10 @@ class CartLine {
     final p = product;
     if (p == null || !p.isActive) return 'This product is no longer available.';
     if (p.stock <= 0) return 'Out of stock.';
+    if (!p.isPurchasable) return 'This product is no longer available.';
+    if (!p.offersVariant(entry.size, entry.color)) {
+      return 'This size or color is no longer available.';
+    }
     if (entry.quantity > p.stock) return 'Only ${p.stock} left in stock.';
     return null;
   }

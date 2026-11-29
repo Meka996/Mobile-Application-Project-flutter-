@@ -15,6 +15,8 @@ ProductInfo product({
     imageUrl: null,
     isActive: isActive,
     stock: stock,
+    sizes: const ['S', 'M', 'L', 'XL'],
+    colors: const ['Pink'],
   );
 }
 
@@ -47,9 +49,18 @@ void main() {
 
     test('different size or color gives different ids', () {
       final base = cartItemIdFor(productId: 'p1', size: 'M', color: 'Pink');
-      expect(base, isNot(cartItemIdFor(productId: 'p1', size: 'L', color: 'Pink')));
-      expect(base, isNot(cartItemIdFor(productId: 'p1', size: 'M', color: 'Cream')));
-      expect(base, isNot(cartItemIdFor(productId: 'p2', size: 'M', color: 'Pink')));
+      expect(
+        base,
+        isNot(cartItemIdFor(productId: 'p1', size: 'L', color: 'Pink')),
+      );
+      expect(
+        base,
+        isNot(cartItemIdFor(productId: 'p1', size: 'M', color: 'Cream')),
+      );
+      expect(
+        base,
+        isNot(cartItemIdFor(productId: 'p2', size: 'M', color: 'Pink')),
+      );
     });
 
     test('never contains a slash and does not collide on tricky input', () {
@@ -83,12 +94,14 @@ void main() {
     });
 
     test('total sums only purchasable lines', () {
-      final cart = CartSnapshot(lines: [
-        line(p: product(price: 89), quantity: 2, size: 'M'),
-        line(p: product(price: 129), quantity: 1, size: 'L'),
-        line(p: null, quantity: 5, size: 'S'), // product deleted
-        line(p: product(isActive: false), quantity: 1, size: 'XL'),
-      ]);
+      final cart = CartSnapshot(
+        lines: [
+          line(p: product(price: 89), quantity: 2, size: 'M'),
+          line(p: product(price: 129), quantity: 1, size: 'L'),
+          line(p: null, quantity: 5, size: 'S'), // product deleted
+          line(p: product(isActive: false), quantity: 1, size: 'XL'),
+        ],
+      );
       expect(cart.totalCents, 89 * 2 * 100 + 129 * 100);
       expect(cart.itemCount, 9);
       expect(cart.hasProblems, isTrue);
@@ -98,14 +111,26 @@ void main() {
     test('problem messages', () {
       expect(line(p: null).problem, isNotNull);
       expect(line(p: product(stock: 0)).problem, 'Out of stock.');
-      expect(line(p: product(stock: 2), quantity: 3).problem, 'Only 2 left in stock.');
+      expect(
+        line(p: product(stock: 2), quantity: 3).problem,
+        'Only 2 left in stock.',
+      );
       expect(line(p: product()).problem, isNull);
+    });
+
+    test('discontinued variants remain removable and have no subtotal', () {
+      final stale = line(p: product(), color: 'Cream', quantity: 2);
+      expect(stale.problem, 'This size or color is no longer available.');
+      expect(stale.canIncrease, isFalse);
+      expect(stale.subtotalCents, 0);
     });
 
     test('cannot increase past stock; checkout blocked when over stock', () {
       expect(line(p: product(stock: 2), quantity: 2).canIncrease, isFalse);
       expect(line(p: product(stock: 5), quantity: 2).canIncrease, isTrue);
-      final over = CartSnapshot(lines: [line(p: product(stock: 1), quantity: 3)]);
+      final over = CartSnapshot(
+        lines: [line(p: product(stock: 1), quantity: 3)],
+      );
       expect(over.canCheckout, isFalse);
     });
 
